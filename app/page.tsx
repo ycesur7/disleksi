@@ -345,6 +345,21 @@ export default function Home() {
           </a>
         </motion.div>
       </motion.section>
+
+      {/* TÜBİTAK 4006 Bilgisi */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        className="text-center py-8 border-t"
+      >
+        <div className="flex items-center justify-center gap-2 text-muted-foreground">
+          <span className="text-2xl">🔬</span>
+          <p className="text-sm">
+            Bu proje <strong>TÜBİTAK 4006 Bilim Fuarları</strong> kapsamında hazırlanmıştır
+          </p>
+        </div>
+      </motion.section>
     </div>
   );
 }
