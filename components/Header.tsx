@@ -38,6 +38,15 @@ export default function Header() {
           <Link href="/disgrafi" className="hover:text-primary transition">
             Disgrafi Testi
           </Link>
+          <Link href="/egzersizler" className="hover:text-primary transition">
+            Egzersizler
+          </Link>
+          <Link href="/ilerleme" className="hover:text-primary transition">
+            İlerleme
+          </Link>
+          <Link href="/bilgi" className="hover:text-primary transition">
+            Bilgi
+          </Link>
           <Link href="/sonuclar" className="hover:text-primary transition">
             Sonuçlar
           </Link>

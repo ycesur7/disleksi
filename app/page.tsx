@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { BookOpen, PenTool, TrendingUp, Brain, Sparkles, Target, Award, Users } from 'lucide-react';
+import { BookOpen, PenTool, TrendingUp, Brain, Sparkles, Target, Award, Users, Dumbbell, BookMarked } from 'lucide-react';
 import TestCard from '@/components/TestCard';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
@@ -174,11 +174,43 @@ export default function Home() {
         />
         
         <TestCard
-          title="Sonuçlarım"
-          description={`${results.length} test sonucu ve ilerleme takibi`}
+          title="Günlük Egzersizler"
+          description="Eğlenceli oyunlarla becerilerini geliştir"
+          icon={Dumbbell}
+          href="/egzersizler"
+          color="bg-orange-500"
+        />
+      </motion.div>
+
+      {/* Additional Cards */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.3, duration: 0.5 }}
+        className="grid md:grid-cols-3 gap-6"
+      >
+        <TestCard
+          title="İlerleme Takibi"
+          description={`${results.length} test sonucu ve detaylı istatistikler`}
           icon={TrendingUp}
-          href="/sonuclar"
+          href="/ilerleme"
           color="bg-green-500"
+        />
+        
+        <TestCard
+          title="Bilgi Merkezi"
+          description="Disleksi ve disgrafi hakkında her şey"
+          icon={BookMarked}
+          href="/bilgi"
+          color="bg-pink-500"
+        />
+        
+        <TestCard
+          title="Sonuçlarım"
+          description="Geçmiş test sonuçları ve PDF raporlar"
+          icon={Award}
+          href="/sonuclar"
+          color="bg-cyan-500"
         />
       </motion.div>
 

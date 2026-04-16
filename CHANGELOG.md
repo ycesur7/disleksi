@@ -1,5 +1,67 @@
 # Değişiklik Günlüğü
 
+## v2.1.0 - Yeni Sayfalar ve Özellikler (2026-04-16)
+
+### 🎉 Yeni Sayfalar
+
+#### Egzersizler Sayfası (/egzersizler)
+- ✅ 6 farklı interaktif oyun
+  - Kafiye Eşleştir (Fonemik)
+  - Harf Avı (Görsel)
+  - Kelime Oluştur (Fonemik)
+  - Hafıza Kartları (Hafıza)
+  - Hızlı Okuma (Görsel)
+  - Hece Ayırma (Fonemik)
+- ✅ Zorluk seviyeleri (Kolay/Orta/Zor)
+- ✅ Puan sistemi
+- ✅ Tamamlama ekranı
+- ✅ Tekrar oynama özelliği
+
+#### İlerleme Takibi (/ilerleme)
+- ✅ Detaylı istatistikler
+  - Toplam test sayısı
+  - Ortalama skor
+  - En iyi skor
+  - İyileştirme oranı
+- ✅ Grafik görselleştirmeleri
+  - Skor gelişim grafiği (Area Chart)
+  - Kategori performansı (Bar Chart)
+- ✅ Başarı rozetleri sistemi (6 rozet)
+- ✅ Test dağılımı
+- ✅ Hedef takibi
+
+#### Bilgi Merkezi (/bilgi)
+- ✅ 4 farklı sekme
+  - Genel Bilgi
+  - İpuçları
+  - Kaynaklar
+  - SSS
+- ✅ Disleksi ve disgrafi açıklamaları
+- ✅ Ebeveynler için rehber
+- ✅ Günlük rutinler
+- ✅ 6 SSS sorusu
+
+### 🔧 İyileştirmeler
+
+#### Navigasyon
+- ✅ Header menüsü genişletildi
+- ✅ 6 sayfa erişimi
+- ✅ Ana sayfada 6 kart
+
+#### Ana Sayfa
+- ✅ Yeni sayfa kartları eklendi
+- ✅ Daha iyi organizasyon
+
+### 📊 Metrikler
+
+- Toplam sayfa sayısı: 4 → 7 (+75%)
+- Egzersiz oyunu: 0 → 6
+- Başarı rozeti: 0 → 6
+- Grafik türü: 1 → 3
+- Bilgi kategorisi: 0 → 4
+
+---
+
 ## v2.0.0 - Kapsamlı Güncelleme (2026-04-16)
 
 ### 🎉 Yeni Özellikler
