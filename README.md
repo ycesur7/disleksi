@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DysDiag Web - Disleksi ve Disgrafi Tarama Platformu
 
-## Getting Started
+5-8 yaş arası çocuklar için oyunlaştırılmış, ML destekli disleksi ve disgrafi risk tarama web uygulaması.
 
-First, run the development server:
+## 🎯 Özellikler
+
+- **Disleksi Tarama**: Ses bilgisi, görsel ve işitsel becerileri ölçen oyunlaştırılmış testler
+- **Disgrafi Tarama**: El yazısı analizi için dijital canvas ve görüntü yükleme
+- **ML Entegrasyonu**: TensorFlow.js ile tarayıcı tabanlı makine öğrenmesi
+- **Detaylı Raporlama**: DSM-5 kriterlerine dayalı risk analizi ve görselleştirme
+- **Responsive Tasarım**: Mobil, tablet ve masaüstü uyumlu
+- **Dark Mode**: Göz dostu karanlık tema desteği
+- **PWA Ready**: Progressive Web App özellikleri
+
+## 🚀 Teknolojiler
+
+- **Framework**: Next.js 15 (App Router)
+- **Dil**: TypeScript
+- **Stil**: Tailwind CSS + Shadcn/UI
+- **State Management**: Zustand
+- **Animasyon**: Framer Motion
+- **Grafikler**: Recharts
+- **ML**: TensorFlow.js
+- **Deployment**: Vercel
+
+## 📦 Kurulum
 
 ```bash
+# Bağımlılıkları yükle
+npm install
+
+# Geliştirme sunucusunu başlat
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Production build
+npm run build
+
+# Production sunucusunu başlat
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎮 Kullanım
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Ana sayfadan test türünü seç (Disleksi veya Disgrafi)
+2. Test talimatlarını oku ve başla
+3. Soruları cevapla veya el yazısı örneği sağla
+4. Sonuçları görüntüle ve PDF olarak indir
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📊 Test Modülleri
 
-## Learn More
+### Disleksi Testi
+- Fonemik farkındalık soruları
+- Görsel harf tanıma
+- İşitsel işleme becerileri
+- Zaman bazlı performans ölçümü
+- Sesli komut desteği (Web Speech API)
 
-To learn more about Next.js, take a look at the following resources:
+### Disgrafi Testi
+- Dijital canvas ile yazı yazma
+- Görüntü yükleme desteği
+- 6 farklı tanısal kriter analizi:
+  - Harf boyutu
+  - Satır eğikliği
+  - Boşluk tutarlılığı
+  - Yazı basıncı
+  - Tutarlılık
+  - Okunabilirlik
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 Tasarım Prensipleri
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Minimal ve profesyonel arayüz
+- Çocuk dostu renkler ve animasyonlar
+- Erişilebilirlik standartlarına uyum
+- Hızlı yükleme süreleri
+- Sezgisel navigasyon
 
-## Deploy on Vercel
+## 🔒 Gizlilik
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Tüm veriler tarayıcıda saklanır (localStorage)
+- Sunucuya veri gönderilmez
+- ML modelleri client-side çalışır
+- GDPR uyumlu
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📱 PWA Özellikleri
+
+- Offline çalışma desteği
+- Ana ekrana ekleme
+- Push notification desteği (opsiyonel)
+
+## 🚀 Deployment
+
+Vercel ile otomatik deployment:
+
+```bash
+# Vercel CLI ile deploy
+vercel
+
+# Production deploy
+vercel --prod
+```
+
+## 📄 Lisans
+
+Bu proje eğitim amaçlı geliştirilmiştir.
+
+## 👥 Katkıda Bulunma
+
+Katkılarınızı bekliyoruz! Pull request göndermekten çekinmeyin.
+
+## 📞 İletişim
+
+Sorularınız için issue açabilirsiniz.

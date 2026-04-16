@@ -1,65 +1,88 @@
-import Image from "next/image";
+'use client';
+
+import { BookOpen, PenTool, TrendingUp } from 'lucide-react';
+import TestCard from '@/components/TestCard';
+import { motion } from 'framer-motion';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="space-y-12">
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="text-center space-y-4"
+      >
+        <h1 className="text-5xl font-bold tracking-tight">
+          Hoş Geldin! 🎮
+        </h1>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          Eğlenceli oyunlarla okuma ve yazma becerilerini keşfedelim
+        </p>
+      </motion.section>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+        className="grid md:grid-cols-3 gap-6"
+      >
+        <TestCard
+          title="Disleksi Testi"
+          description="Ses ve harf oyunlarıyla okuma becerilerini değerlendir"
+          icon={BookOpen}
+          href="/disleksi"
+          color="bg-blue-500"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        
+        <TestCard
+          title="Disgrafi Testi"
+          description="Yazı yazma ve çizim becerilerini ölç"
+          icon={PenTool}
+          href="/disgrafi"
+          color="bg-purple-500"
+        />
+        
+        <TestCard
+          title="Sonuçlarım"
+          description="Geçmiş test sonuçlarını ve ilerlemeyi gör"
+          icon={TrendingUp}
+          href="/sonuclar"
+          color="bg-green-500"
+        />
+      </motion.div>
+
+      <motion.section
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4, duration: 0.5 }}
+        className="bg-muted/50 rounded-lg p-8 space-y-4"
+      >
+        <h2 className="text-2xl font-semibold">Nasıl Çalışır?</h2>
+        <div className="grid md:grid-cols-3 gap-6 text-center">
+          <div className="space-y-2">
+            <div className="text-4xl">🎯</div>
+            <h3 className="font-semibold">1. Test Seç</h3>
+            <p className="text-sm text-muted-foreground">
+              Disleksi veya Disgrafi testini seç
+            </p>
+          </div>
+          <div className="space-y-2">
+            <div className="text-4xl">🎮</div>
+            <h3 className="font-semibold">2. Oyunu Oyna</h3>
+            <p className="text-sm text-muted-foreground">
+              Eğlenceli sorulara cevap ver
+            </p>
+          </div>
+          <div className="space-y-2">
+            <div className="text-4xl">📊</div>
+            <h3 className="font-semibold">3. Sonuçları Gör</h3>
+            <p className="text-sm text-muted-foreground">
+              Detaylı analiz ve öneriler al
+            </p>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </motion.section>
     </div>
   );
 }
