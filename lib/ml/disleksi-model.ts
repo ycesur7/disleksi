@@ -1,6 +1,7 @@
 import { DisleksiQuestion, TestResult } from '@/types';
 
 export const disleksiQuestions: DisleksiQuestion[] = [
+  // Fonemik Farkındalık Soruları
   {
     id: '1',
     type: 'phonemic',
@@ -11,14 +12,6 @@ export const disleksiQuestions: DisleksiQuestion[] = [
   },
   {
     id: '2',
-    type: 'visual',
-    question: 'Hangi harf farklı?',
-    options: ['b', 'b', 'd', 'b'],
-    correctAnswer: 2,
-    timeLimit: 8000,
-  },
-  {
-    id: '3',
     type: 'phonemic',
     question: 'Hangi kelimeler kafiyeli?',
     options: ['Kedi-Bedi', 'Araba-Masa', 'Top-Kop', 'Ev-Ağaç'],
@@ -26,7 +19,75 @@ export const disleksiQuestions: DisleksiQuestion[] = [
     timeLimit: 12000,
   },
   {
+    id: '3',
+    type: 'phonemic',
+    question: '"Bal" kelimesinin ilk sesi nedir?',
+    options: ['A', 'B', 'L', 'Ba'],
+    correctAnswer: 1,
+    timeLimit: 10000,
+  },
+  {
     id: '4',
+    type: 'phonemic',
+    question: 'Hangi kelime "M" sesiyle biter?',
+    options: ['Kalem', 'Masa', 'Kedi', 'Top'],
+    correctAnswer: 0,
+    timeLimit: 10000,
+  },
+  {
+    id: '5',
+    type: 'phonemic',
+    question: '"Kap" ve "Kal" kelimelerinde farklı olan ses hangisi?',
+    options: ['K', 'A', 'P ve L', 'Hepsi aynı'],
+    correctAnswer: 2,
+    timeLimit: 12000,
+  },
+  
+  // Görsel Algı Soruları
+  {
+    id: '6',
+    type: 'visual',
+    question: 'Hangi harf farklı?',
+    options: ['b', 'b', 'd', 'b'],
+    correctAnswer: 2,
+    timeLimit: 8000,
+  },
+  {
+    id: '7',
+    type: 'visual',
+    question: 'Hangi kelime doğru yazılmış?',
+    options: ['Oklu', 'Okul', 'Oluk', 'Ukol'],
+    correctAnswer: 1,
+    timeLimit: 10000,
+  },
+  {
+    id: '8',
+    type: 'visual',
+    question: 'Hangi harf çifti aynı?',
+    options: ['p-q', 'b-d', 'm-n', 'o-o'],
+    correctAnswer: 3,
+    timeLimit: 8000,
+  },
+  {
+    id: '9',
+    type: 'visual',
+    question: 'Hangi kelimede harf eksik?',
+    options: ['Masa', 'Klem', 'Kedi', 'Araba'],
+    correctAnswer: 1,
+    timeLimit: 10000,
+  },
+  {
+    id: '10',
+    type: 'visual',
+    question: 'Aynı harflerden oluşan kelime hangisi?',
+    options: ['Kedi', 'Anne', 'Masa', 'Okul'],
+    correctAnswer: 1,
+    timeLimit: 10000,
+  },
+  
+  // İşitsel İşleme Soruları
+  {
+    id: '11',
     type: 'auditory',
     question: 'Kaç hece var? "Kelebek"',
     options: ['2', '3', '4', '5'],
@@ -34,10 +95,34 @@ export const disleksiQuestions: DisleksiQuestion[] = [
     timeLimit: 10000,
   },
   {
-    id: '5',
-    type: 'visual',
-    question: 'Hangi kelime doğru yazılmış?',
-    options: ['Oklu', 'Okul', 'Oluk', 'Ukol'],
+    id: '12',
+    type: 'auditory',
+    question: 'Kaç hece var? "Araba"',
+    options: ['2', '3', '4', '1'],
+    correctAnswer: 1,
+    timeLimit: 10000,
+  },
+  {
+    id: '13',
+    type: 'auditory',
+    question: '"Elma" kelimesinde kaç ses var?',
+    options: ['3', '4', '5', '2'],
+    correctAnswer: 1,
+    timeLimit: 12000,
+  },
+  {
+    id: '14',
+    type: 'auditory',
+    question: 'Hangi kelime daha uzun?',
+    options: ['At', 'Kelebek', 'Top', 'Ev'],
+    correctAnswer: 1,
+    timeLimit: 10000,
+  },
+  {
+    id: '15',
+    type: 'auditory',
+    question: '"Masa" kelimesinin son sesi nedir?',
+    options: ['M', 'A', 'S', 'Sa'],
     correctAnswer: 1,
     timeLimit: 10000,
   },

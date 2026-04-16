@@ -8,14 +8,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useTestStore } from '@/store/test-store';
 import { analyzeHandwriting, calculateDisgrafiScore, preprocessImage } from '@/lib/ml/disgrafi-model';
 import { useRouter } from 'next/navigation';
-import { Eraser, Download, Upload, Loader2 } from 'lucide-react';
+import { Eraser, Download, Upload, Loader2, Pencil, Palette } from 'lucide-react';
 
 export default function DisgrafiTest() {
   const router = useRouter();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
+  const [lineWidth, setLineWidth] = useState(3);
+  const [color, setColor] = useState('#000000');
   const { startTest, saveResult } = useTestStore();
+  const [lastPos, setLastPos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     startTest('disgrafi');
@@ -25,37 +28,72 @@ export default function DisgrafiTest() {
       if (ctx) {
         ctx.fillStyle = 'white';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = 'black';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
       }
     }
   }, []);
 
-  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+      }
+    }
+  }, [color, lineWidth]);
+
+  const getCoordinates = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return { x: 0, y: 0 };
+    
+    const rect = canvas.getBoundingClientRect();
+    
+    if ('touches' in e) {
+      return {
+        x: e.touches[0].clientX - rect.left,
+        y: e.touches[0].clientY - rect.top,
+      };
+    } else {
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      };
+    }
+  };
+
+  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
     const canvas = canvasRef.current;
     if (!canvas) return;
     
-    const rect = canvas.getBoundingClientRect();
+    const coords = getCoordinates(e);
     const ctx = canvas.getContext('2d');
     if (ctx) {
       ctx.beginPath();
-      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.moveTo(coords.x, coords.y);
+      setLastPos(coords);
       setIsDrawing(true);
     }
   };
 
-  const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const draw = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+    e.preventDefault();
     if (!isDrawing) return;
     
     const canvas = canvasRef.current;
     if (!canvas) return;
     
-    const rect = canvas.getBoundingClientRect();
+    const coords = getCoordinates(e);
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.lineTo(coords.x, coords.y);
       ctx.stroke();
+      setLastPos(coords);
     }
   };
 
@@ -87,6 +125,7 @@ export default function DisgrafiTest() {
       router.push('/sonuclar');
     } catch (error) {
       console.error('Analiz hatası:', error);
+      alert('Analiz sırasında bir hata oluştu. Lütfen tekrar deneyin.');
     } finally {
       setAnalyzing(false);
     }
@@ -106,13 +145,33 @@ export default function DisgrafiTest() {
           if (ctx) {
             ctx.fillStyle = 'white';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            
+            // Resmi canvas'a sığdır
+            const scale = Math.min(
+              canvas.width / img.width,
+              canvas.height / img.height
+            );
+            const x = (canvas.width - img.width * scale) / 2;
+            const y = (canvas.height - img.height * scale) / 2;
+            
+            ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
           }
         }
       };
       img.src = event.target?.result as string;
     };
     reader.readAsDataURL(file);
+  };
+
+  const downloadCanvas = () => {
+    const canvas = canvasRef.current;
+    if (canvas) {
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.download = 'el-yazisi.png';
+      link.href = url;
+      link.click();
+    }
   };
 
   return (
@@ -136,16 +195,59 @@ export default function DisgrafiTest() {
               </TabsList>
               
               <TabsContent value="draw" className="space-y-4">
+                {/* Çizim Araçları */}
+                <div className="flex gap-4 items-center justify-between p-4 bg-muted/50 rounded-lg">
+                  <div className="flex gap-2 items-center">
+                    <Pencil className="h-4 w-4" />
+                    <span className="text-sm font-medium">Kalem Kalınlığı:</span>
+                    <div className="flex gap-2">
+                      {[2, 3, 5, 8].map((width) => (
+                        <button
+                          key={width}
+                          onClick={() => setLineWidth(width)}
+                          className={`w-8 h-8 rounded-full border-2 flex items-center justify-center ${
+                            lineWidth === width ? 'border-primary bg-primary/10' : 'border-border'
+                          }`}
+                        >
+                          <div
+                            className="rounded-full bg-black"
+                            style={{ width: width * 2, height: width * 2 }}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-2 items-center">
+                    <Palette className="h-4 w-4" />
+                    <div className="flex gap-2">
+                      {['#000000', '#3b82f6', '#ef4444', '#22c55e'].map((c) => (
+                        <button
+                          key={c}
+                          onClick={() => setColor(c)}
+                          className={`w-8 h-8 rounded-full border-2 ${
+                            color === c ? 'border-primary scale-110' : 'border-border'
+                          }`}
+                          style={{ backgroundColor: c }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
                 <div className="border-2 border-dashed rounded-lg p-4 bg-muted/20">
                   <canvas
                     ref={canvasRef}
                     width={800}
                     height={400}
-                    className="w-full border-2 border-border rounded bg-white cursor-crosshair"
+                    className="w-full border-2 border-border rounded bg-white cursor-crosshair touch-none"
                     onMouseDown={startDrawing}
                     onMouseMove={draw}
                     onMouseUp={stopDrawing}
                     onMouseLeave={stopDrawing}
+                    onTouchStart={startDrawing}
+                    onTouchMove={draw}
+                    onTouchEnd={stopDrawing}
                   />
                 </div>
                 
@@ -153,6 +255,10 @@ export default function DisgrafiTest() {
                   <Button variant="outline" onClick={clearCanvas} className="flex-1">
                     <Eraser className="h-4 w-4 mr-2" />
                     Temizle
+                  </Button>
+                  <Button variant="outline" onClick={downloadCanvas} className="flex-1">
+                    <Download className="h-4 w-4 mr-2" />
+                    İndir
                   </Button>
                 </div>
               </TabsContent>
@@ -189,11 +295,14 @@ export default function DisgrafiTest() {
               </TabsContent>
             </Tabs>
 
-            <div className="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg">
-              <p className="text-sm font-semibold mb-2">💡 İpucu:</p>
-              <p className="text-sm">
-                En iyi sonuç için şu cümleyi yaz: "Bugün hava çok güzel"
-              </p>
+            <div className="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg space-y-2">
+              <p className="text-sm font-semibold">💡 İpuçları:</p>
+              <ul className="text-sm space-y-1">
+                <li>• En iyi sonuç için şu cümleyi yaz: "Bugün hava çok güzel"</li>
+                <li>• Normal yazı hızınızda yazın</li>
+                <li>• Tablet veya stylus kullanıyorsanız daha iyi sonuç alırsınız</li>
+                <li>• Yazınız en az 3-4 kelime içermelidir</li>
+              </ul>
             </div>
 
             <Button

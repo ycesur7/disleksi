@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useTestStore } from '@/store/test-store';
 import ResultChart from '@/components/ResultChart';
 import { Download, Trash2, AlertCircle, CheckCircle, AlertTriangle } from 'lucide-react';
+import { TestResult } from '@/types';
 
 export default function Results() {
   const { results } = useTestStore();
@@ -37,9 +38,14 @@ export default function Results() {
     }
   };
 
-  const downloadPDF = (resultId: string) => {
-    // PDF oluşturma fonksiyonu - gerçek implementasyon için jsPDF kullanılabilir
-    alert('PDF indirme özelliği yakında eklenecek!');
+  const downloadPDF = async (result: TestResult) => {
+    try {
+      const { generatePDF } = await import('@/lib/pdf-generator');
+      await generatePDF(result);
+    } catch (error) {
+      console.error('PDF oluşturma hatası:', error);
+      alert('PDF oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.');
+    }
   };
 
   if (results.length === 0) {
@@ -119,7 +125,8 @@ export default function Results() {
                     <Button
                       variant="outline"
                       size="icon"
-                      onClick={() => downloadPDF(result.id)}
+                      onClick={() => downloadPDF(result)}
+                      title="PDF İndir"
                     >
                       <Download className="h-4 w-4" />
                     </Button>

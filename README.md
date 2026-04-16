@@ -4,13 +4,34 @@
 
 ## 🎯 Özellikler
 
-- **Disleksi Tarama**: Ses bilgisi, görsel ve işitsel becerileri ölçen oyunlaştırılmış testler
-- **Disgrafi Tarama**: El yazısı analizi için dijital canvas ve görüntü yükleme
-- **ML Entegrasyonu**: TensorFlow.js ile tarayıcı tabanlı makine öğrenmesi
-- **Detaylı Raporlama**: DSM-5 kriterlerine dayalı risk analizi ve görselleştirme
-- **Responsive Tasarım**: Mobil, tablet ve masaüstü uyumlu
-- **Dark Mode**: Göz dostu karanlık tema desteği
-- **PWA Ready**: Progressive Web App özellikleri
+### Disleksi Tarama
+- **15 Farklı Soru**: Fonemik, görsel ve işitsel becerileri ölçen kapsamlı testler
+- **Sesli Komut**: Web Speech API ile soruların seslendirilmesi
+- **Zaman Takibi**: Her soru için geri sayım ve performans ölçümü
+- **Otomatik Skorlama**: DSM-5 kriterlerine dayalı risk analizi
+
+### Disgrafi Tarama
+- **Gerçek Yazı Analizi**: 6 farklı algoritma ile detaylı değerlendirme
+  - Harf boyutu analizi
+  - Satır eğikliği tespiti
+  - Boşluk tutarlılığı
+  - Yazı basıncı ölçümü
+  - Tutarlılık analizi
+  - Okunabilirlik değerlendirmesi
+- **Dijital Canvas**: Touch/stylus desteği, renk ve kalınlık seçimi
+- **Görsel Yükleme**: El yazısı fotoğrafı yükleme desteği
+
+### Raporlama
+- **PDF Export**: Profesyonel, renkli PDF raporlar
+- **Detaylı Grafikler**: Radar chart ile görselleştirme
+- **Risk Analizi**: Düşük/Orta/Yüksek risk seviyesi
+- **Öneriler**: Risk seviyesine göre özelleştirilmiş öneriler
+
+### UI/UX
+- **İnteraktif Ana Sayfa**: Animasyonlu istatistikler ve özellikler
+- **Dark Mode**: Göz dostu karanlık tema
+- **Responsive**: Mobil, tablet ve masaüstü uyumlu
+- **Smooth Animasyonlar**: Framer Motion ile akıcı geçişler
 
 ## 🚀 Teknolojiler
 
@@ -48,23 +69,49 @@ npm start
 
 ## 📊 Test Modülleri
 
-### Disleksi Testi
-- Fonemik farkındalık soruları
-- Görsel harf tanıma
-- İşitsel işleme becerileri
+### Disleksi Testi (15 Soru)
+
+#### Fonemik Farkındalık (5 soru)
+- Ses tanıma ve eşleştirme
+- Kafiye bulma
+- Hece sayma
+- Ses ayırma
+
+#### Görsel Algı (5 soru)
+- Harf tanıma ve ayırt etme
+- Kelime doğruluğu
+- Görsel tutarlılık
+- Harf çifti eşleştirme
+
+#### İşitsel İşleme (5 soru)
+- Hece sayma
+- Ses sayma
+- Kelime uzunluğu karşılaştırma
+- Son ses tanıma
+
+**Özellikler:**
 - Zaman bazlı performans ölçümü
 - Sesli komut desteği (Web Speech API)
+- Progress bar ve geri sayım
+- Otomatik skorlama
 
 ### Disgrafi Testi
-- Dijital canvas ile yazı yazma
-- Görüntü yükleme desteği
-- 6 farklı tanısal kriter analizi:
-  - Harf boyutu
-  - Satır eğikliği
-  - Boşluk tutarlılığı
-  - Yazı basıncı
-  - Tutarlılık
-  - Okunabilirlik
+
+**6 Analiz Kriteri:**
+
+1. **Harf Boyutu**: Piksel kapsama analizi
+2. **Satır Eğikliği**: Varyans hesaplama ile hizalama kontrolü
+3. **Boşluk Tutarlılığı**: Gap detection algoritması
+4. **Yazı Basıncı**: Karanlık yoğunluk ölçümü
+5. **Tutarlılık**: Segment bazlı karşılaştırma
+6. **Okunabilirlik**: Sobel operatörü ile kenar tespiti
+
+**Özellikler:**
+- Touch/stylus desteği
+- 4 farklı kalem kalınlığı (2, 3, 5, 8px)
+- 4 renk seçeneği
+- Canvas indirme
+- Görsel yükleme
 
 ## 🎨 Tasarım Prensipleri
 
